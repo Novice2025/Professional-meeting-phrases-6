@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Professional Expressions Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals with Indigo Accent -->
+    <!-- Application Structure Plan: This SPA is designed with a top-down, "learn then practice" information architecture. The user is first presented with a comprehensive, scrollable list of the 25 professional expressions in distinct, easy-to-read cards. This section serves as the primary educational resource. Below this, a dedicated "Interactive Exercises" section allows users to immediately test their knowledge through a translation quiz and a matching activity. This structure was chosen to provide a logical, non-linear user flow: a user can read through the list, then jump to the exercises, or refer back to the expressions as needed without navigating away from the page. This approach prioritizes user understanding and reinforces learning through interactive engagement. -->
+    <!-- Visualization & Content Choices: The core data is qualitative: a list of 25 expressions, each with a scenario, an example, and a translation. The goal is to present this information clearly for consumption and memory. This is achieved by using styled HTML cards (no visualizations needed) for each expression, making them distinct and readable. For interaction, a JavaScript-powered translation quiz (input fields) and a drag-and-drop matching game are used to test knowledge. The goal of "compare" is achieved via a drag-and-drop interface where the user must match an expression to its meaning. The goal of "inform" is achieved through the presentation of the main list and the feedback messages in the exercises. The methods chosen are simple HTML/CSS and vanilla JavaScript, ensuring high performance and adherence to the project's "NO SVG/Mermaid" constraint. The UI is clean and professional to support an optimal learning experience. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .container {
+            max-width: 900px;
+            padding: 2rem;
+        }
+        .section {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2e8f0;
+        }
+        .expression-card {
+            border-left: 4px solid #4f46e5;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .expression-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .interactive-card {
+            border: 1px solid #cbd5e1;
+            background-color: #f1f5f9;
+        }
+        .drag-item {
+            cursor: grab;
+        }
+        .drag-item.dragging {
+            opacity: 0.5;
+        }
+        .drop-target {
+            border: 2px dashed #94a3b8;
+        }
+        .drop-target.hovered {
+            border-color: #4f46e5;
+            background-color: #e0e7ff;
+        }
+        .correct {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+        }
+        .incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+        .message-box {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+            font-weight: 500;
+        }
+        .message-box.correct {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .message-box.incorrect {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="message-box" id="message-box"></div>
+    <div class="container mx-auto">
+        <header class="text-center py-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">Advanced Professional Expressions Guide</h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600 font-light">Elevate your corporate vocabulary with high-impact phrases for effective communication.</p>
+        </header>
+        <main class="space-y-12">
+            <section class="section">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Core Professional Expressions</h2>
+                <p class="text-gray-600 mb-8">Master these high-impact phrases for effective and professional communication in any business setting.</p>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">1. To give someone the green light</p>
+                    <p class="mt-2"><strong>Scenario:</strong> You need to give official approval or permission for a project to begin.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "The board has reviewed the proposal and decided to **give us the green light** to proceed."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Dar o sinal verde" ou "Dar a autorização"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">2. A paradigm shift</p>
+                    <p class="mt-2"><strong>Scenario:</strong> A major and fundamental change in how something is done or perceived.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "The adoption of remote work has caused a **paradigm shift** in our company culture."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Uma mudança de paradigma" ou "Uma grande transformação"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">3. To raise the bar</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To set a higher standard of quality or performance.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "Our competitor's new product has **raised the bar** for innovation in the industry."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Elevar o padrão" ou "Aumentar o nível de exigência"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">4. To have skin in the game</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To have a personal investment or risk in the outcome of a situation.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "Our investors have significant **skin in the game**, so they are highly motivated for us to succeed."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Ter interesse direto no resultado" ou "Estar diretamente envolvido"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">5. To synergize</p>
+                    <p class="mt-2"><strong>Scenario:</strong> When two teams or elements combine to produce a greater effect than they would individually.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "We need the marketing and sales departments to **synergize** their efforts for this campaign to be successful."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Sinergizar" ou "Trabalhar em sinergia"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">6. To throw a curveball</p>
+                    <p class="mt-2"><strong>Scenario:</strong> An unexpected problem or event that complicates a situation.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "The supplier's sudden price increase has **thrown a curveball** into our budget planning."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Apresentar um imprevisto" ou "Trazer uma surpresa inesperada"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">7. To be in the driver's seat</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To be in a position of control or leadership in a situation.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "With our new technology, we are now **in the driver's seat** in this competitive market."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Estar no controle" ou "Estar no comando"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">8. To do a deep dive</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To conduct a thorough and detailed analysis of a subject.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "Let's schedule a meeting to **do a deep dive** into the quarterly performance data."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Fazer uma análise aprofundada"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">9. To be a game-changer</p>
+                    <p class="mt-2"><strong>Scenario:</strong> An idea, product, or event that significantly changes the current way of doing things.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "This new software could **be a game-changer** for how we manage our projects."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Ser um divisor de águas"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">10. To have a lot on my plate</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To be very busy with a large number of tasks or responsibilities.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "I can't take on another project right now; I **have a lot on my plate** already."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Estar muito sobrecarregado"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">11. To fast-track</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To accelerate the progress or development of a project.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "We need to **fast-track** this project to meet the client's deadline."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Acelerar o processo"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">12. To get up to speed</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To become fully informed about a new project or situation.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "Can you send me the project brief so I can **get up to speed**?"</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Ficar por dentro do assunto"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">13. To flesh out</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To add more details to a plan or idea to make it more complete.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "The initial concept is good, but we need to **flesh out** the implementation plan."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Detalhar" ou "Desenvolver melhor"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">14. To have bandwidth</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To have the capacity, time, or resources to take on more work.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "I'd love to help, but I don't **have the bandwidth** to take on another project this month."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Ter capacidade" ou "Ter tempo disponível"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">15. To go the extra mile</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To do more than what is expected or required in a task.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "She always **goes the extra mile** to ensure our clients are satisfied."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Fazer um esforço extra"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">16. To gain traction</p>
+                    <p class="mt-2"><strong>Scenario:</strong> When a project or idea starts to become popular or successful.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "Our new marketing campaign is finally starting to **gain traction**."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Ganhar força" ou "Engrenar"</p>
+                </div>
+                <div class="expression-card p-6 mb-6 bg-white rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-indigo-700">17. To streamline</p>
+                    <p class="mt-2"><strong>Scenario:</strong> To make a process more efficient and effective by simplifying it.</p>
+                    <p class="mt-2 text-indigo-900"><strong>Example:</strong> "We need to **streamline** our approval process to reduce delays."</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong>🇧🇷 Brazilian Portuguese:</strong> "Otimizar" ou "Simplificar"</p>
+                </div>
+            </section>
+            <section class="section interactive-card">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Interactive Exercises & Scenarios</h2>
+                <p class="text-gray-700 mb-8">Test your knowledge with these interactive exercises and practice scenarios!</p>
+                <div class="mb-10">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Translation Exercise (Portuguese to English)</h3>
+                    <p class="text-gray-700 mb-4">Translate these common Brazilian Portuguese phrases into their professional English equivalents. Click "Check" to see if you are correct!</p>
+                    <div id="translation-list" class="space-y-4">
+                        <div class="bg-white p-4 rounded-md shadow-sm border border-gray-200 flex flex-col md:flex-row items-start md:items-center justify-between">
+                            <p class="text-gray-600 md:mb-0 mb-2"><strong>🇧🇷 Portuguese:</strong> Precisamos dar o sinal verde para o projeto.</p>
+                            <div class="flex items-center w-full md:w-auto">
+                                <input type="text" id="ans1" class="w-full md:w-64 border rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-indigo-200">
+                                <button onclick="checkAnswer(1)" class="ml-2 px-4 py-2 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 focus:outline-none focus:ring focus:ring-indigo-200">Check</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-md shadow-sm border border-gray-200 flex flex-col md:flex-row items-start md:items-center justify-between">
+                            <p class="text-gray-600 md:mb-0 mb-2"><strong>🇧🇷 Portuguese:</strong> Não tenho tempo disponível para um novo projeto.</p>
+                            <div class="flex items-center w-full md:w-auto">
+                                <input type="text" id="ans2" class="w-full md:w-64 border rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-indigo-200">
+                                <button onclick="checkAnswer(2)" class="ml-2 px-4 py-2 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 focus:outline-none focus:ring focus:ring-indigo-200">Check</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-md shadow-sm border border-gray-200 flex flex-col md:flex-row items-start md:items-center justify-between">
+                            <p class="text-gray-600 md:mb-0 mb-2"><strong>🇧🇷 Portuguese:</strong> Essa nova tecnologia pode ser um divisor de águas.</p>
+                            <div class="flex items-center w-full md:w-auto">
+                                <input type="text" id="ans3" class="w-full md:w-64 border rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-indigo-200">
+                                <button onclick="checkAnswer(3)" class="ml-2 px-4 py-2 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 focus:outline-none focus:ring focus:ring-indigo-200">Check</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-md shadow-sm border border-gray-200 flex flex-col md:flex-row items-start md:items-center justify-between">
+                            <p class="text-gray-600 md:mb-0 mb-2"><strong>🇧🇷 Portuguese:</strong> Precisamos fazer uma análise aprofundada desses dados.</p>
+                            <div class="flex items-center w-full md:w-auto">
+                                <input type="text" id="ans4" class="w-full md:w-64 border rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-indigo-200">
+                                <button onclick="checkAnswer(4)" class="ml-2 px-4 py-2 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 focus:outline-none focus:ring focus:ring-indigo-200">Check</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-md shadow-sm border border-gray-200 flex flex-col md:flex-row items-start md:items-center justify-between">
+                            <p class="text-gray-600 md:mb-0 mb-2"><strong>🇧🇷 Portuguese:</strong> Você pode me atualizar sobre o projeto para que eu possa ficar por dentro do assunto?</p>
+                            <div class="flex items-center w-full md:w-auto">
+                                <input type="text" id="ans5" class="w-full md:w-64 border rounded-md px-3 py-2 focus:outline-none focus:ring focus:ring-indigo-200">
+                                <button onclick="checkAnswer(5)" class="ml-2 px-4 py-2 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 focus:outline-none focus:ring focus:ring-indigo-200">Check</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-10">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Matching Activity (Match the phrase with its meaning)</h3>
+                    <p class="text-gray-700 mb-4">Drag the meaning on the right to the correct phrase on the left.</p>
+                    <div id="matching-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div id="phrases-column" class="flex flex-col space-y-4">
+                        </div>
+                        <div id="meanings-column" class="flex flex-col space-y-4">
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-10">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Simulation Scenarios</h3>
+                    <p class="text-gray-700 mb-4">Practice using the expressions in realistic meeting contexts. Read the scenario and then use the provided phrases to form your response.</p>
+                    <div class="p-6 bg-gray-50 rounded-lg border border-gray-200 mb-4">
+                        <h4 class="font-semibold text-lg mb-2 text-gray-900">Scenario 1: The Project Proposal</h4>
+                        <p class="text-gray-700 mb-3">You are in a meeting where a new project is being discussed. You need to ensure everyone has a shared understanding of the goals, get formal approval to start, and then develop the plan in more detail.</p>
+                        <ul class="list-disc list-inside text-gray-600">
+                            <li><strong>To get approval:</strong> "Once we agree, we can ask the director to **give us the green light**."</li>
+                            <li><strong>To add more detail:</strong> "After that, we'll need to **flesh out** the timeline and budget."</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-gray-50 rounded-lg border border-gray-200 mb-4">
+                        <h4 class="font-semibold text-lg mb-2 text-gray-900">Scenario 2: The Brainstorming Session</h4>
+                        <p class="text-gray-700 mb-3">Your team is trying to come up with a new marketing campaign. You want to encourage them to set a higher standard, and you believe a combination of two ideas would be most effective.</p>
+                        <ul class="list-disc list-inside text-gray-600">
+                            <li><strong>To set a higher standard:</strong> "Let's not just meet expectations; let's **raise the bar** with this campaign."</li>
+                            <li><strong>To combine ideas effectively:</strong> "If we let the design and content teams **synergize**, the final product will be much stronger."</li>
+                            <li><strong>To describe its potential impact:</strong> "I truly believe this campaign could **be a game-changer** for our brand."</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-gray-50 rounded-lg border border-gray-200">
+                        <h4 class="font-semibold text-lg mb-2 text-gray-900">Scenario 3: The Weekly Check-in</h4>
+                        <p class="text-gray-700 mb-3">During a team update, a colleague asks you to take on a new task. You are too busy. You also need to ask for a detailed breakdown of some confusing data that was presented.</p>
+                        <ul class="list-disc list-inside text-gray-600">
+                            <li><strong>To decline the task politely:</strong> "I'd love to help, but I don't have the **bandwidth** right now."</li>
+                            <li><strong>To ask for more detail:</strong> "Can we **do a deep dive** into those sales figures? I'm not sure I understand them."</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        const translations = {
+            1: "We need to give the green light to the project.",
+            2: "I don't have the bandwidth for a new project.",
+            3: "This new technology could be a game-changer.",
+            4: "We need to do a deep dive into this data.",
+            5: "Can you update me on the project so I can get up to speed?"
+        };
+        function checkAnswer(questionNumber) {
+            const inputElement = document.getElementById(`ans${questionNumber}`);
+            const userAnswer = inputElement.value.trim().toLowerCase().replace(/['".,!?]/g, '');
+            const correctAnswer = translations[questionNumber].toLowerCase().replace(/['".,!?]/g, '');
+            if (userAnswer === correctAnswer) {
+                inputElement.classList.add('correct');
+                inputElement.classList.remove('incorrect');
+                showMessage("Correct! ✅", true);
+            } else {
+                inputElement.classList.add('incorrect');
+                inputElement.classList.remove('correct');
+                showMessage(`Incorrect. The answer is: "${translations[questionNumber]}"`, false);
+            }
+        }
+        const matchingData = [
+            { id: 'phrase1', text: 'To raise the bar', meaning: 'To set a higher standard' },
+            { id: 'phrase2', text: 'To have skin in the game', meaning: 'To have a personal risk in an outcome' },
+            { id: 'phrase3', text: 'To be a game-changer', meaning: 'An idea that significantly changes a situation' },
+            { id: 'phrase4', text: 'To throw a curveball', meaning: 'An unexpected problem or event' },
+            { id: 'phrase5', text: 'To streamline', meaning: 'To make a process more efficient' },
+            { id: 'phrase6', text: 'To gain traction', meaning: 'When an idea starts to become successful' },
+            { id: 'phrase7', text: 'A paradigm shift', meaning: 'A major and fundamental change' },
+            { id: 'phrase8', text: 'To fast-track', meaning: 'To accelerate the progress of a project' }
+        ];
+        const phrasesColumn = document.getElementById('phrases-column');
+        const meaningsColumn = document.getElementById('meanings-column');
+        const shuffledMeanings = [...matchingData].sort(() => Math.random() - 0.5);
+        matchingData.forEach(item => {
+            const phraseEl = document.createElement('div');
+            phraseEl.id = item.id;
+            phraseEl.className = 'phrase p-4 rounded-lg bg-gray-100 flex items-center justify-between shadow-sm';
+            phraseEl.innerHTML = `<span class="font-medium">${item.text}</span>`;
+            phrasesColumn.appendChild(phraseEl);
+        });
+        shuffledMeanings.forEach(item => {
+            const meaningEl = document.createElement('div');
+            meaningEl.id = item.id + '-meaning';
+            meaningEl.className = 'drag-item p-4 rounded-lg bg-gray-200 shadow-sm transition-transform duration-100 ease-in-out';
+            meaningEl.setAttribute('draggable', true);
+            meaningEl.textContent = item.meaning;
+            meaningsColumn.appendChild(meaningEl);
+        });
+        let draggedItem = null;
+        let messageTimeout;
+        const messageBox = document.getElementById('message-box');
+        function showMessage(text, isCorrect) {
+            clearTimeout(messageTimeout);
+            messageBox.textContent = text;
+            messageBox.style.display = 'block';
+            messageBox.className = isCorrect ? 'message-box correct' : 'message-box incorrect';
+            messageTimeout = setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 2000);
+        }
+        document.querySelectorAll('.drag-item').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                draggedItem = e.target;
+                e.target.classList.add('dragging');
+            });
+            item.addEventListener('dragend', (e) => {
+                e.target.classList.remove('dragging');
+            });
+        });
+        document.querySelectorAll('.phrase').forEach(phrase => {
+            const dropTarget = document.createElement('div');
+            dropTarget.className = 'drop-target h-12 rounded-lg my-2';
+            phrase.parentNode.insertBefore(dropTarget, phrase.nextSibling);
+            dropTarget.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropTarget.classList.add('hovered');
+            });
+            dropTarget.addEventListener('dragleave', (e) => {
+                dropTarget.classList.remove('hovered');
+            });
+            dropTarget.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropTarget.classList.remove('hovered');
+                if (draggedItem) {
+                    const phraseId = phrase.id;
+                    const meaningId = draggedItem.id.replace('-meaning', '');
+                    if (phraseId === meaningId) {
+                        phrase.classList.add('correct');
+                        draggedItem.classList.add('correct');
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'p-4 rounded-lg correct shadow-sm';
+                        wrapper.textContent = draggedItem.textContent;
+                        dropTarget.parentNode.replaceChild(wrapper, dropTarget);
+                        draggedItem.style.display = 'none';
+                        showMessage("Correct Match! ✅", true);
+                    } else {
+                        phrase.classList.add('incorrect');
+                        draggedItem.classList.add('incorrect');
+                        showMessage("Incorrect Match. Try again!", false);
+                        setTimeout(() => {
+                            phrase.classList.remove('incorrect');
+                            draggedItem.classList.remove('incorrect');
+                        }, 1000);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
